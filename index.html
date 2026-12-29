@@ -3,16 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>2027 · 星环烟花与胶片</title>
+<title>2027 · Happy New Year, Thomas</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; overflow: hidden; background: #05060f; }
   body { font-family: "Songti SC", "Noto Serif SC", "Times New Roman", Georgia, serif; color: #eef2ff; }
 
-  /* ===== 夜空画布 ===== */
   #sky { position: fixed; inset: 0; z-index: 0; display: block; cursor: crosshair; }
 
-  /* ===== 胶片颗粒 / 暗角 ===== */
   .grain {
     position: fixed; inset: 0; z-index: 5; pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
@@ -23,13 +21,12 @@
     background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%);
   }
 
-  /* ===== 顶部标题 ===== */
   #head {
     position: fixed; top: 4vh; left: 0; right: 0; z-index: 6; text-align: center;
     pointer-events: none; opacity: 0; animation: fadeIn 2s .6s ease forwards;
   }
   #head h1 {
-    font-size: clamp(26px, 6vw, 54px); font-weight: 600; letter-spacing: .28em;
+    font-size: clamp(24px, 5.6vw, 50px); font-weight: 600; letter-spacing: .18em;
     color: #f3e9ff; text-shadow: 0 0 18px rgba(190,160,255,.7), 0 0 60px rgba(120,90,255,.35);
   }
   #head p {
@@ -38,17 +35,15 @@
   }
   @keyframes fadeIn { to { opacity: 1; } }
 
-  /* ===== 操作提示 ===== */
   #hint {
-    position: fixed; bottom: 3.5vh; left: 0; right: 0; z-index: 6; text-align: center;
+    position: fixed; bottom: 4vh; left: 0; right: 0; z-index: 6; text-align: center;
     font-size: 12px; letter-spacing: .18em; color: rgba(220,228,255,.55);
     pointer-events: none; transition: opacity 1.2s ease;
   }
   #hint.hide { opacity: 0; }
 
-  /* ===== 按钮 ===== */
   #bar {
-    position: fixed; bottom: 9vh; left: 0; right: 0; z-index: 7;
+    position: fixed; bottom: 10vh; left: 0; right: 0; z-index: 7;
     display: flex; justify-content: center; gap: 14px; pointer-events: none;
   }
   #bar button {
@@ -59,53 +54,6 @@
     backdrop-filter: blur(8px); transition: all .25s ease;
   }
   #bar button:hover { background: rgba(120,90,200,.4); border-color: rgba(230,210,255,.7); }
-
-  /* ===== 35mm 胶片环幕 ===== */
-  #filmWrap {
-    position: fixed; left: 0; right: 0; bottom: 12vh; z-index: 6;
-    height: 34vh; min-height: 190px;
-    perspective: 1100px; display: none; opacity: 0; transition: opacity 1.2s ease;
-  }
-  #filmWrap.show { display: block; opacity: 1; }
-  #filmTrack {
-    position: absolute; inset: 0; transform-style: preserve-3d;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .frame {
-    position: absolute; width: 190px; height: 132px; flex: none;
-    transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.3,1), opacity .6s;
-    cursor: grab; user-select: none;
-  }
-  .frame:active { cursor: grabbing; }
-  .frame .strip {
-    width: 100%; height: 100%; background: #14101c; border-radius: 6px;
-    padding: 14px 10px; box-shadow: 0 18px 40px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08);
-  }
-  .frame .holes {
-    height: 8px; background-image: repeating-linear-gradient(90deg,
-      transparent 0 12px, rgba(255,255,255,.18) 12px 18px);
-    background-size: 30px 8px; background-repeat: repeat-x; opacity: .8;
-  }
-  .frame .photo {
-    margin: 8px 0; height: 84px; border-radius: 3px;
-    display: flex; align-items: flex-end; justify-content: center;
-    padding: 8px; color: rgba(255,255,255,.85); font-size: 13px; letter-spacing: .15em;
-    text-shadow: 0 1px 4px rgba(0,0,0,.6);
-  }
-  .frame .cap { text-align: center; font-size: 11px; letter-spacing: .2em; color: rgba(230,230,255,.6); }
-  #filmNav {
-    position: absolute; top: 50%; transform: translateY(-50%); z-index: 8;
-    width: 100%; display: flex; justify-content: space-between; padding: 0 18px;
-  }
-  #filmNav button {
-    background: rgba(20,18,40,.5); border: 1px solid rgba(200,180,255,.3); color: #eee;
-    width: 38px; height: 38px; border-radius: 50%; font-size: 18px; cursor: pointer;
-    backdrop-filter: blur(6px);
-  }
-  @media (max-width: 700px) {
-    .frame { width: 150px; height: 112px; }
-    .frame .photo { height: 66px; }
-  }
 </style>
 </head>
 <body>
@@ -115,25 +63,18 @@
 
 <div id="head">
   <h1>2027</h1>
-  <p>星 环 烟 花 · 岁 月 胶 片</p>
+  <p>Happy New Year, Thomas</p>
 </div>
 
 <div id="bar">
-  <button id="btnFilm">翻开 2026 胶片</button>
-  <button id="btnName">夜空拼名字</button>
   <button id="btnBoom">放一朵烟花</button>
 </div>
 
-<div id="filmWrap">
-  <div id="filmTrack"></div>
-  <div id="filmNav"><button id="prev">‹</button><button id="next">›</button></div>
-</div>
-
-<div id="hint">点击夜空放烟花 · 按 T 切换夜空文字 · 拖动胶片回看 2026</div>
+<div id="hint">点击夜空放烟花 · 漫天绽放 2027</div>
 
 <script>
 /* =====================================================================
- *  2027 星环烟花 + 35mm 胶片环幕（单文件离线，Canvas 2D 粒子）
+ *  Happy New Year, Thomas —— 星环烟花（单文件离线，Canvas 2D 粒子）
  * ===================================================================== */
 const canvas = document.getElementById('sky');
 const ctx = canvas.getContext('2d');
@@ -180,43 +121,38 @@ function buildRing() {
   }
 }
 
-/* ---------- 文字采样（2027 / 祝福语） ---------- */
-function sampleText(str, fontSize) {
+/* ---------- 文字采样 ---------- */
+function sampleText(str) {
   const off = document.createElement('canvas');
   const octx = off.getContext('2d');
-  const fs = fontSize || Math.min(W * .16, 220);
-  off.width = Math.ceil(fs * str.length * .9);
+  const fs = Math.min(150, (W * 0.9) / (str.length * 0.5));
+  off.width = Math.ceil(fs * str.length * .5);
   off.height = Math.ceil(fs * 1.3);
-  octx.font = `700 ${fs}px "Songti SC","Times New Roman",Georgia,serif`;
+  octx.font = `900 ${fs}px "Arial Black","Helvetica Neue",Georgia,serif`;
   octx.textAlign = 'center'; octx.textBaseline = 'middle';
   octx.fillStyle = '#fff';
   octx.fillText(str, off.width / 2, off.height / 2);
   const data = octx.getImageData(0, 0, off.width, off.height).data;
   const pts = [];
-  const gap = 4;
+  const gap = 2;
   for (let y = 0; y < off.height; y += gap) {
     for (let x = 0; x < off.width; x += gap) {
-      if (data[(y * off.width + x) * 4 + 3] > 120) {
+      if (data[(y * off.width + x) * 4 + 3] > 140) {
         pts.push({
           x: x - off.width / 2, y: y - off.height / 2,
           ph: Math.random() * Math.PI * 2,
-          size: Math.random() * 1.6 + .5,
-          tx: 0, ty: 0, vx: 0, vy: 0, homeX: 0, homeY: 0
+          size: Math.random() * 1.3 + .4
         });
       }
     }
   }
   return pts;
 }
-let textPts = [], textStr = '2027';
+let textPts = [], textStr = 'Happy New Year, Thomas';
 function buildText() {
-  textPts = sampleText(textStr, Math.min(W * .15, 200));
+  textPts = sampleText(textStr);
   const cx = W / 2, cy = H * .42;
   textPts.forEach(p => { p.homeX = p.x + cx; p.homeY = p.y + cy; });
-}
-function switchText() {
-  textStr = (textStr === '2027') ? '新年快乐' : '2027';
-  buildText();
 }
 
 /* ---------- 烟花 ---------- */
@@ -226,23 +162,27 @@ const palette = [
   [120, 230, 190], [255, 150, 210], [255, 236, 160]
 ];
 function launchBoom(tx, ty) {
-  rockets.push({
-    x: tx ?? (W * (.25 + Math.random() * .5)),
-    y: H + 10,
-    tx: tx ?? tx, ty: ty ?? (H * (.15 + Math.random() * .25)),
-    vx: (Math.random() - .5) * 1.2,
-    vy: -(H * .011 + Math.random() * H * .004),
-    hue: palette[Math.floor(Math.random() * palette.length)]
-  });
+  const count = 1 + Math.floor(Math.random() * 2);
+  for (let k = 0; k < count; k++) {
+    rockets.push({
+      x: tx ?? (W * (.18 + Math.random() * .64)),
+      y: H + 10,
+      tx: tx ?? (W * (.18 + Math.random() * .64)),
+      ty: ty ?? (H * (.14 + Math.random() * .28)),
+      vx: (Math.random() - .5) * 1.4,
+      vy: -(H * .011 + Math.random() * H * .004),
+      hue: palette[Math.floor(Math.random() * palette.length)]
+    });
+  }
 }
 function explode(x, y, hue) {
-  const n = 110 + Math.floor(Math.random() * 60);
+  const n = 180 + Math.floor(Math.random() * 90);
   for (let i = 0; i < n; i++) {
     const a = Math.random() * Math.PI * 2;
-    const sp = Math.random() * 4.6 + 1.2;
+    const sp = Math.random() * 5.2 + 1.4;
     sparks.push({
       x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-      life: 1, decay: .008 + Math.random() * .012,
+      life: 1, decay: .007 + Math.random() * .011,
       size: Math.random() * 2.2 + .6,
       hue, tw: Math.random() * Math.PI * 2
     });
@@ -259,7 +199,6 @@ function frame(now) {
   ctx.fillStyle = 'rgba(5, 6, 15, .30)';
   ctx.fillRect(0, 0, W, H);
 
-  // 星星
   for (const s of stars) {
     const a = .35 + .65 * Math.abs(Math.sin(time * s.sp + s.ph));
     ctx.globalAlpha = a * .9;
@@ -268,9 +207,8 @@ function frame(now) {
   }
   ctx.globalAlpha = 1;
 
-  // 星环（椭圆，缓慢旋转）
   const cx = W / 2, cy = H * .42;
-  const rx = Math.min(W * .36, 360), ry = rx * .34;
+  const rx = Math.min(W * .46, 460), ry = rx * .32;
   for (const p of ring) {
     p.a += p.sp * dt;
     const x = cx + Math.cos(p.a) * rx * p.rr;
@@ -282,7 +220,6 @@ function frame(now) {
   }
   ctx.globalAlpha = 1;
 
-  // 中央文字粒子
   ctx.globalCompositeOperation = 'lighter';
   for (const p of textPts) {
     const tw = .5 + .5 * Math.sin(time * 2.4 + p.ph);
@@ -292,7 +229,6 @@ function frame(now) {
   }
   ctx.globalAlpha = 1;
 
-  // 火箭
   for (let i = rockets.length - 1; i >= 0; i--) {
     const r = rockets[i];
     r.x += r.vx; r.y += r.vy; r.vy += .04;
@@ -302,7 +238,6 @@ function frame(now) {
     if (r.y <= r.ty || r.vy > 0) { explode(r.x, r.y, r.hue); rockets.splice(i, 1); }
   }
 
-  // 火花
   for (let i = sparks.length - 1; i >= 0; i--) {
     const s = sparks[i];
     s.x += s.vx; s.y += s.vy; s.vy += .035; s.vx *= .985; s.vy *= .99;
@@ -315,83 +250,20 @@ function frame(now) {
   }
   ctx.globalAlpha = 1;
 
-  // 自动烟花
   autoT += dt;
-  if (autoT > 2.8) { autoT = 0; launchBoom(); }
+  if (autoT > 1.1) { autoT = 0; launchBoom(); }
 
   requestAnimationFrame(frame);
 }
-
-/* ---------- 胶片环幕 ---------- */
-const caps = ['跨年夜的烟火', '冬夜的暖光', '雪落窗前', '旧照片', '海风来信', '午后散步',
-  '一碗热汤', '路灯下的人', '山顶日落', '夜行地铁', '生日烛光', '岁末回想'];
-const g1 = ['#3a2b5e', '#5e3a6e', '#2b4a6e', '#6e3a4a', '#3a5e4a', '#5e4a2b',
-  '#4a3a6e', '#6e4a5e', '#2b3a5e', '#5e2b3a', '#3a4a5e', '#4a5e3a'];
-let frames = [];
-function buildFilm() {
-  const track = document.getElementById('filmTrack');
-  track.innerHTML = '';
-  frames = [];
-  for (let i = 0; i < caps.length; i++) {
-    const el = document.createElement('div');
-    el.className = 'frame';
-    el.innerHTML = `
-      <div class="strip">
-        <div class="holes"></div>
-        <div class="photo" style="background:linear-gradient(160deg,${g1[i]},#14101c)">${caps[i]}</div>
-        <div class="holes"></div>
-        <div class="cap">2026 · ${String(i + 1).padStart(2, '0')}</div>
-      </div>`;
-    track.appendChild(el);
-    frames.push(el);
-  }
-}
-let active = Math.floor(caps.length / 2);
-function renderFilm() {
-  frames.forEach((el, i) => {
-    const off = i - active;
-    const abs = Math.abs(off);
-    el.style.transform = `translateZ(${Math.max(-360, -abs * 230)}px) rotateY(${-off * 26}deg) translateX(${off * 150}px)`;
-    el.style.opacity = abs > 3 ? 0 : (1 - abs * .22);
-    el.style.zIndex = 100 - abs;
-  });
-}
-function goFilm(d) { active = (active + d + caps.length) % caps.length; renderFilm(); }
 
 /* ---------- 交互 ---------- */
 window.addEventListener('resize', resize);
 canvas.addEventListener('pointerdown', e => { launchBoom(e.clientX, e.clientY); });
 document.getElementById('btnBoom').addEventListener('click', () => launchBoom());
-document.getElementById('btnName').addEventListener('click', switchText);
-document.addEventListener('keydown', e => {
-  if (e.key === 't' || e.key === 'T') switchText();
-});
-document.getElementById('btnFilm').addEventListener('click', () => {
-  const w = document.getElementById('filmWrap');
-  w.classList.toggle('show');
-  document.getElementById('bar').style.display = w.classList.contains('show') ? 'none' : 'flex';
-});
-document.getElementById('filmWrap').addEventListener('click', e => {
-  if (e.target.closest('#filmNav')) return;
-  goFilm(1);
-});
-document.getElementById('prev').addEventListener('click', () => goFilm(-1));
-document.getElementById('next').addEventListener('click', () => goFilm(1));
-
-// 胶片拖拽
-let dragX = null;
-document.getElementById('filmTrack').addEventListener('pointerdown', e => { dragX = e.clientX; });
-window.addEventListener('pointermove', e => {
-  if (dragX == null) return;
-  if (e.clientX - dragX < -40) { goFilm(1); dragX = e.clientX; }
-  else if (e.clientX - dragX > 40) { goFilm(-1); dragX = e.clientX; }
-});
-window.addEventListener('pointerup', () => dragX = null);
 
 setTimeout(() => document.getElementById('hint').classList.add('hide'), 9000);
 
 resize();
-buildFilm(); renderFilm();
 requestAnimationFrame(frame);
 </script>
 </body>
